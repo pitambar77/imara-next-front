@@ -11,6 +11,7 @@ import { isValidPhoneNumber } from "libphonenumber-js";
 import axios from "axios";
 
 import { Check, ChevronDown } from "lucide-react";
+import ReCAPTCHA from "react-google-recaptcha";
 
 export default function EnquiryForm({
   formType = "enquiry",
@@ -42,6 +43,11 @@ export default function EnquiryForm({
 
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
+
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaError, setCaptchaError] = useState("");
+
+  const captchaRef = useRef(null);
 
   const router = useRouter();
 
@@ -145,30 +151,74 @@ export default function EnquiryForm({
     }
   };
 
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
+
+  //   if (!validateForm()) return;
+
+  //   if (loading) return;
+
+  //   setLoading(true);
+
+  //   try {
+  //     const res = await axios.post(
+  //       "https://imarabackend.imarakilelenisafaris.com/api/enquiry",
+  //       // "http://localhost:8000/api/enquiry",
+  //       formData,
+  //     );
+
+  //     // Redirect to Thank You page
+  //     router.push("/thank-you");
+  //   } catch (error) {
+  //     alert("Submission failed");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
+
   const handleSubmit = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (!validateForm()) return;
+  if (!validateForm()) return;
 
-    if (loading) return;
+  if (loading) return;
 
-    setLoading(true);
+  // Check CAPTCHA
+  if (!captchaToken) {
+    setCaptchaError("Please verify that you are not a robot.");
+    return;
+  }
 
-    try {
-      const res = await axios.post(
-        "https://imarabackend.imarakilelenisafaris.com/api/enquiry",
-        // "http://localhost:8000/api/enquiry",
-        formData,
-      );
+  setCaptchaError("");
+  setLoading(true);
 
-      // Redirect to Thank You page
-      router.push("/thank-you");
-    } catch (error) {
-      alert("Submission failed");
-    } finally {
-      setLoading(false);
-    }
-  };
+  try {
+    const res = await axios.post(
+      "https://imarabackend.imarakilelenisafaris.com/api/enquiry",
+      {
+        ...formData,
+        captchaToken,
+      }
+    );
+
+    router.push("/thank-you");
+
+  } catch (error) {
+    console.error("Submission Error:", error);
+
+    alert(
+      error.response?.data?.message || "Submission failed. Please try again."
+    );
+
+    // Reset CAPTCHA after failed submission
+    setCaptchaToken("");
+    captchaRef.current?.reset();
+
+  } finally {
+    setLoading(false);
+  }
+};
 
   const safariDestinations = [
     "Kilimanjaro National Park",
@@ -321,7 +371,7 @@ export default function EnquiryForm({
                     </option>
                   ))}
                 </select>
-             
+
                 <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
               </div>
             </div>
@@ -480,6 +530,32 @@ export default function EnquiryForm({
             </div>
           </div>
         </div>
+
+{/* GOOGLE RECAPTCHA */}
+
+<div className="py-3">
+
+  <ReCAPTCHA
+    ref={captchaRef}
+    sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
+    onChange={(token) => {
+      setCaptchaToken(token || "");
+      setCaptchaError("");
+    }}
+    onExpired={() => {
+      setCaptchaToken("");
+      setCaptchaError("CAPTCHA expired. Please verify again.");
+    }}
+  />
+
+  {captchaError && (
+    <p className="text-red-500 text-sm mt-2">
+      {captchaError}
+    </p>
+  )}
+
+</div>
+
         {/* <p className=" py-4">By clicking 'Send', you agree to our <a className=" text-[#da7228]" target="blanck" href="https://imarakilelenisafaris.com/privacy-policy"> Privacy Policy.</a> </p> */}
         <p className="py-2 flex items-start gap-2 text-sm sm:text-[15px] text-gray-700 leading-relaxed">
           <Check className="text-green-500 flex-shrink-0" />

@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import TravelDatePicker from "./TravelDatePicker";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
+import ReCAPTCHA from "react-google-recaptcha";
 
 import { isValidPhoneNumber } from "libphonenumber-js";
 import axios from "axios";
@@ -40,6 +41,11 @@ export default function ItineraryForm({
   const [loading, setLoading] = useState(false);
 
   const [errors, setErrors] = useState({});
+
+  const [captchaToken, setCaptchaToken] = useState("");
+const [captchaError, setCaptchaError] = useState("");
+
+const captchaRef = useRef(null);
 
   const router = useRouter();
 
@@ -156,30 +162,76 @@ export default function ItineraryForm({
     }
   }, [packageName, days]);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
 
-    if (!validateForm()) return;
+  //   if (!validateForm()) return;
 
-    if (loading) return;
+  //   if (loading) return;
 
-    setLoading(true);
+  //   setLoading(true);
 
-    try {
-      const res = await axios.post(
-        "https://imarabackend.imarakilelenisafaris.com/api/itinerary",
-        // "http://localhost:8000/api/itinerary",
-        formData,
-      );
+  //   try {
+  //     const res = await axios.post(
+  //       "https://imarabackend.imarakilelenisafaris.com/api/itinerary",
+  //       // "http://localhost:8000/api/itinerary",
+  //       formData,
+  //     );
 
-      // Redirect to Thank You page
-      router.push("/thank-you");
-    } catch (error) {
-      alert("Submission failed");
-    } finally {
-      setLoading(false);
-    }
-  };
+  //     // Redirect to Thank You page
+  //     router.push("/thank-you");
+  //   } catch (error) {
+  //     alert("Submission failed");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  if (!validateForm()) return;
+
+  if (loading) return;
+
+  // CAPTCHA validation
+  if (!captchaToken) {
+    setCaptchaError("Please verify that you are not a robot.");
+    return;
+  }
+
+  setCaptchaError("");
+  setLoading(true);
+
+  try {
+    await axios.post(
+      "https://imarabackend.imarakilelenisafaris.com/api/itinerary",
+      {
+        ...formData,
+        captchaToken,
+      }
+    );
+
+    captchaRef.current?.reset();
+    setCaptchaToken("");
+
+    router.push("/thank-you");
+
+  } catch (error) {
+    console.error("Itinerary Submission Error:", error);
+
+    alert(
+      error.response?.data?.message ||
+      "Submission failed. Please try again."
+    );
+
+    setCaptchaToken("");
+    captchaRef.current?.reset();
+
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div className="max-w-4xl mx-auto py-10 sm:py-12 md:py-16 px-4 sm:px-6 md:px-0">
@@ -386,6 +438,29 @@ export default function ItineraryForm({
             </div>
           </div>
         </div>
+
+        {/* GOOGLE RECAPTCHA */}
+
+<div className="py-3">
+  <ReCAPTCHA
+    ref={captchaRef}
+    sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
+    onChange={(token) => {
+      setCaptchaToken(token || "");
+      setCaptchaError("");
+    }}
+    onExpired={() => {
+      setCaptchaToken("");
+      setCaptchaError("CAPTCHA expired. Please verify again.");
+    }}
+  />
+
+  {captchaError && (
+    <p className="text-red-500 text-sm mt-2">
+      {captchaError}
+    </p>
+  )}
+</div>
         {/* <p className=" py-4">By clicking 'Send', you agree to our <a className=" text-[#da7228]" target="blanck" href="https://imarakilelenisafaris.com/privacy-policy"> Privacy Policy.</a> </p> */}
         <p className="py-2 flex items-start gap-2 text-sm sm:text-[15px] text-gray-700 leading-relaxed">
           <Check
