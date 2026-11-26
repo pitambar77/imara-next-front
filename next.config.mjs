@@ -66,6 +66,10 @@ const nextConfig = {
         source: "/kilimanjaro-tailormade-tour",
         destination: "/kilimanjaro-tailormade-tour/index.html",
       },
+      {
+        source: "/tanzania-special-offers-in",
+        destination: "/tanzania-special-offers-in/index.html",
+      },
     ];
   },
 };
