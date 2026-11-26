@@ -70,6 +70,10 @@ const nextConfig = {
         source: "/tanzania-special-offers-in",
         destination: "/tanzania-special-offers-in/index.html",
       },
+      {
+        source: "/tanzania-special-offers-de",
+        destination: "/tanzania-special-offers-de/index.html",
+      },
     ];
   },
 };
