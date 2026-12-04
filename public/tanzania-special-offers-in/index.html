@@ -1353,6 +1353,143 @@
       .step1-next-btn:hover {
         background: #c8601e;
       }
+
+  .safari-video-section {
+    background-color: #FBF7F1;
+    padding: 64px 24px;
+    color: #1F1912;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .safari-video-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .safari-video-header {
+    margin-bottom: 32px;
+    max-width: 560px;
+  }
+
+  .safari-video-kicker {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #C8601E;
+    margin-bottom: 10px;
+  }
+
+  .safari-video-title {
+    font-family: Georgia, "Playfair Display", "Times New Roman", serif;
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: #1F1912;
+    margin: 0 0 12px 0;
+  }
+
+  .safari-video-subtitle {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #5C5044;
+    margin: 0;
+  }
+
+  .safari-video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .yt-lite-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    background-color: #1B150E;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(31, 25, 18, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .yt-lite-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px rgba(31, 25, 18, 0.14);
+  }
+
+  .yt-lite-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .yt-lite-box:hover img {
+    transform: scale(1.03);
+  }
+
+  .yt-lite-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(22, 17, 12, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.25s ease;
+  }
+
+  .yt-lite-box:hover .yt-lite-overlay {
+    background: rgba(22, 17, 12, 0.36);
+  }
+
+  .yt-lite-play {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #C8601E;
+    color: #FFFFFF;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .yt-lite-box:hover .yt-lite-play {
+    transform: scale(1.08);
+    background-color: #B04E12;
+  }
+
+  .yt-lite-box iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  @media (max-width: 991px) {
+    .safari-video-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .safari-video-section {
+      padding: 44px 16px;
+    }
+
+    .safari-video-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
     </style>
   </head>
 
@@ -3303,6 +3440,100 @@
       })();
     </script>
 
+    <section class="safari-video-section" id="video-stories">
+  <div class="safari-video-container">
+    <div class="safari-video-header">
+      <span class="safari-video-kicker">Guest Videos</span>
+      <h2 class="safari-video-title">Stories from our safaris</h2>
+      <p class="safari-video-subtitle">
+        Real experiences and game drive highlights shared by our guests across Tanzania – hear how their journey unfolded.
+      </p>
+    </div>
+
+    <div class="safari-video-grid">
+      <!-- Video 1: wzECifYwonU -->
+      <div
+        class="yt-lite-box"
+        data-yt-id="wzECifYwonU"
+        data-yt-si="AYW6t5q91SribEpf"
+        role="button"
+        tabindex="0"
+        aria-label="Play guest safari video 1"
+      >
+        <img
+          src="https://i.ytimg.com/vi_webp/wzECifYwonU/hqdefault.webp"
+          alt="Safari guest video 1"
+          loading="lazy"
+          decoding="async"
+          width="480"
+          height="360"
+        >
+        <div class="yt-lite-overlay">
+          <span class="yt-lite-play" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <!-- Video 2: TTKC7uOLUsA -->
+      <div
+        class="yt-lite-box"
+        data-yt-id="TTKC7uOLUsA"
+        data-yt-si="9m8Mgkn1E04FMElg"
+        role="button"
+        tabindex="0"
+        aria-label="Play guest safari video 2"
+      >
+        <img
+          src="https://i.ytimg.com/vi_webp/TTKC7uOLUsA/hqdefault.webp"
+          alt="Safari guest video 2"
+          loading="lazy"
+          decoding="async"
+          width="480"
+          height="360"
+        >
+        <div class="yt-lite-overlay">
+          <span class="yt-lite-play" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <!-- Video 3: xsgl88aj8iY -->
+      <div
+        class="yt-lite-box"
+        data-yt-id="xsgl88aj8iY"
+        data-yt-si="A49aOkayc0Q8fV5V"
+        role="button"
+        tabindex="0"
+        aria-label="Play guest safari video 3"
+      >
+        <img
+          src="https://i.ytimg.com/vi_webp/xsgl88aj8iY/hqdefault.webp"
+          alt="Safari guest video 3"
+          loading="lazy"
+          decoding="async"
+          width="480"
+          height="360"
+        >
+        <div class="yt-lite-overlay">
+          <span class="yt-lite-play" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
     <!-- REVIEWS & PARTNERS -->
     <section
       id="reviews"
@@ -4625,5 +4856,47 @@
         }
       })();
     </script>
+    
+    <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var boxes = document.querySelectorAll(".yt-lite-box");
+
+    for (var i = 0; i < boxes.length; i++) {
+      (function (box) {
+        function activateVideo() {
+          if (box.getAttribute("data-loaded")) {
+            return;
+          }
+          box.setAttribute("data-loaded", "1");
+
+          var videoId = box.getAttribute("data-yt-id");
+          var si = box.getAttribute("data-yt-si");
+          var siParam = si ? "si=" + encodeURIComponent(si) + "&" : "";
+
+          var iframe = document.createElement("iframe");
+          iframe.src = "https://www.youtube.com/embed/" + videoId + "?" + siParam + "autoplay=1&rel=0";
+          iframe.title = "YouTube video player";
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          iframe.allowFullscreen = true;
+
+          box.innerHTML = "";
+          box.appendChild(iframe);
+        }
+
+        box.addEventListener("click", activateVideo);
+
+        box.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            activateVideo();
+          }
+        });
+      })(boxes[i]);
+    }
+  });
+</script>
+
+
   </body>
 </html>
