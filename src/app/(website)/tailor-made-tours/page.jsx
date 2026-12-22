@@ -1,3 +1,4 @@
+
 import { getTailormadeTours } from "@/lib/getTailormadeTours";
 import TailormadeToursForm from "@/Pages/TailormadeTourForm/TailormadeToursForm";
 
@@ -66,6 +67,7 @@ export default async function Page() {
 
       {/* <EnquiryForm landing={landing} /> */}
       <TailormadeToursForm landing={landing}  />
+      
     </>
   )
 }
